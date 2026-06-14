@@ -1,0 +1,47 @@
+/* ============================================================
+   variables.css — Design Tokens (Light & Dark Mode)
+   All colours, spacing, and typography live here.
+   ============================================================ */
+
+:root {
+  /* Colours — Light Mode */
+  --clr-bg:           #f8f7f4;
+  --clr-surface:      #ffffff;
+  --clr-surface-2:    #f1efe8;
+  --clr-border:       rgba(0, 0, 0, 0.10);
+  --clr-accent:       #534AB7;
+  --clr-accent-light: #EEEDFE;
+  --clr-text:         #2C2C2A;
+  --clr-muted:        #888780;
+  --clr-tag-bg:       #EEEDFE;
+  --clr-tag-text:     #3C3489;
+
+  /* Shadows */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+
+  /* Typography */
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] {
+  --clr-bg:           #1a1a18;
+  --clr-surface:      #252523;
+  --clr-surface-2:    #2f2f2c;
+  --clr-border:       rgba(255, 255, 255, 0.08);
+  --clr-accent:       #AFA9EC;
+  --clr-accent-light: #26215C;
+  --clr-text:         #e8e6df;
+  --clr-muted:        #888780;
+  --clr-tag-bg:       #26215C;
+  --clr-tag-text:     #AFA9EC;
+  --shadow:           0 1px 3px rgba(0, 0, 0, 0.30), 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+}

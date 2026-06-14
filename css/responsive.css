@@ -1,0 +1,139 @@
+/* ============================================================
+   responsive.css — Mobile-First Responsive Media Queries
+   Breakpoints: 400px | 700px | 1024px | 1280px
+   ============================================================ */
+
+/* ── Base: mobile-first (everything above is default mobile) ──
+   The styles in layout.css and components.css are already
+   written mobile-first. These queries layer on top for
+   larger screens where needed.
+   ── */
+
+/* ── Extra-small: < 400px ── */
+@media (max-width: 400px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+  }
+
+  .hero-title {
+    font-size: 18px;
+  }
+}
+
+/* ── Mobile: < 700px ── */
+@media (max-width: 700px) {
+  /* Collapse 2-col grid to single column */
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar reflows horizontally */
+  aside {
+    grid-row: auto;
+    border-right: none;
+    border-bottom: 0.5px solid var(--clr-border);
+    padding: 20px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .sidebar-profile {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-name,
+  .sidebar-role {
+    text-align: left;
+  }
+
+  /* Hero becomes single column */
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  /* Project grid: 2 columns on mobile */
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Experience cards: 2-col (no date column) */
+  .exp-card {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .exp-date {
+    grid-column: 2;
+  }
+
+  .exp-desc {
+    grid-column: 2;
+  }
+
+  /* Hide nav links on mobile (hamburger menu would go here) */
+  .nav-links {
+    display: none;
+  }
+
+  .content {
+    padding: 16px;
+  }
+}
+
+/* ── Tablet: 701px – 1023px ── */
+@media (min-width: 701px) and (max-width: 1023px) {
+  main {
+    grid-template-columns: 180px 1fr;
+  }
+
+  aside {
+    padding: 20px 14px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+/* ── Desktop: 1024px+ ── */
+@media (min-width: 1024px) {
+  main {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* ── Wide Desktop: 1280px+ ── */
+@media (min-width: 1280px) {
+  main {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .content {
+    padding: 32px 40px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
